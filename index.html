@@ -72,6 +72,24 @@ main{min-width:0;overflow-x:hidden}
 .t{width:100%;min-width:0;align-self:start}
 @media(orientation:landscape) and (max-height:560px){aside{gap:6px;padding:8px 10px}nav{gap:6px}.brandimg{max-width:170px}.nb{min-height:46px;font-size:16px;gap:8px;padding:5px 10px}.ic{width:38px;height:32px}.pill{font-size:14px;padding:5px 9px}.pill.rb{width:36px;height:36px;font-size:17px}}
 @media(orientation:portrait){#app{grid-template-columns:minmax(0,1fr)}.grid,.grid.n{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* v1.5: bố cục tự co giãn theo màn hình */
+#app{display:flex}
+main{flex:1;min-width:0;min-height:0;overflow-x:hidden}
+aside{flex:none;width:clamp(180px,27vw,420px)}
+.grid,.grid.n{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;--c:6}.grid.n{--c:5}
+.t{flex:0 0 calc((100% - (var(--c) - 1)*10px)/var(--c));width:auto;aspect-ratio:1.25;align-self:auto}
+.ver{position:fixed;bottom:calc(6px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:11px;opacity:.5;pointer-events:none}
+@media(orientation:landscape){
+aside{gap:1.6vmin;padding:2vmin 2.4vmin}nav{gap:1.6vmin}.brandimg{max-width:46vmin}
+.nb{min-height:12vmin;font-size:4.4vmin;gap:2vmin;padding:1vmin 2.4vmin}.ic{width:10vmin;height:8.5vmin}
+.pill{font-size:3.8vmin;padding:1.2vmin 2.2vmin}.pill.rb{width:9.5vmin;height:9.5vmin;font-size:4.6vmin;padding:0}
+.t{font-size:clamp(24px,9vmin,64px)}}
+@media(orientation:portrait){#app{flex-direction:column}aside{width:auto}.grid,.grid.n{--c:4}.t{font-size:clamp(26px,10vmin,56px)}}
+.card{max-width:min(660px,92vw)}
+.card .big{font-size:clamp(70px,22vmin,120px)}.card .emo{font-size:clamp(64px,26vmin,130px);line-height:1.1}
+.card .word{font-size:clamp(22px,6vmin,34px)}.card .btn{font-size:clamp(18px,5vmin,26px);padding:1.6vmin 3.4vmin}
+.cx{position:absolute;top:-14px;right:-14px;width:46px;height:46px;padding:0;border-radius:50%;border:3px solid #fff;background:linear-gradient(#ff7a85,#e8334a);box-shadow:0 4px 0 rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}.cx:active{transform:scale(.92)}
+#nt{bottom:auto;top:calc(8px + env(safe-area-inset-top,0px));background:none;padding:0;border-radius:0;color:#7a3d0a;text-align:center;font-size:15px;text-shadow:0 1px 0 #fff,0 0 8px #fff,0 0 8px #fff;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -86,15 +104,15 @@ main{min-width:0;overflow-x:hidden}
 </aside>
 <main><div id="hm"><span class="mas">🦝</span><h2>Chào bé! Cùng học nào</h2><div>Chọn Chữ cái, Số hoặc Chơi bắt bong bóng</div></div>
 <div class="grid" id="gr" style="display:none"></div>
-<div id="gm"><div class="top"><div class="pill">⭐ Điểm: <span id="sc">0</span></div><div class="pill">⏱️ <span id="tm">0:30</span></div><button class="pz" id="pz">⏸</button></div>
+<div id="gm"><div class="top"><div class="pill">⭐ Điểm: <span id="sc">0</span></div><div class="pill">⏱️ <span id="tm">1:00</span></div><button class="pz" id="pz">⏸</button></div>
 <div class="sea" id="sea"></div><div class="bt"><button class="ask" id="ask"></button><button class="again" id="again">🔄 Chơi lại</button></div>
 <div class="end" id="end"><div>🎉 Hết giờ!</div><div>Bé được <span id="ef">0</span> điểm ⭐</div><button class="again" id="ag2">🔄 Chơi lại</button></div></div>
 </main></div>
 <div id="hs"><div class="hf">Một sản phẩm của VUX Family<br>Tặng Simon &amp; Simun ♥️</div>
 <img class="brandimg hero" id="bi2" alt="VUX Bé Vui Học Chữ Số">
 <div class="hmenu"><button class="nb" id="hc"><svg class="ic"><use href="#iA" width="100%" height="100%"/></svg>Học chữ</button><button class="nb" id="hn"><svg class="ic"><use href="#i1" width="100%" height="100%"/></svg>Học số</button><button class="nb g" id="hg"><svg class="ic"><use href="#iB" width="100%" height="100%"/></svg>Trò chơi bong bóng</button></div>
-<img class="lg" id="lg2" alt="Logo VUX"></div>
-<div class="ov" id="ov"><div class="card"><div class="l"><div class="big" id="bl"></div><div class="emo" id="be"></div></div><div class="r"><div class="word" id="bw"></div><button class="btn" id="b1">🔊 Nghe</button><button class="btn g" id="b2">🔉 Âm</button><br><button class="btn x" id="bx">Đóng</button></div></div></div>
+<div class="ver">v1.6</div><img class="lg" id="lg2" alt="Logo VUX"></div>
+<div class="ov" id="ov"><div class="card"><div class="l"><div class="big" id="bl"></div><div class="emo" id="be"></div></div><div class="r"><div class="word" id="bw"></div><button class="btn" id="b1">🔊 Nghe</button><button class="btn g" id="b2">🔉 Âm</button></div><button class="cx" id="bx" aria-label="Đóng"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg></button></div></div>
 <div id="nt"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -117,16 +135,16 @@ $("nc").classList.toggle("on",v==="c");$("ns").classList.toggle("on",v==="s");$(
 if(v==="c"||v==="s")grid();if(v==="g")startGame();try{speechSynthesis.cancel()}catch(e){}}
 function grid(){const g=$("gr");g.className="grid"+(mode==="s"?" n":"");g.innerHTML="";(mode==="c"?LET:NUM).forEach((it,i)=>{const b=document.createElement("button"),c=CL[i%7];b.className="t";b.textContent=it.l;b.style.cssText=`--c1:${c[0]};--c2:${c[1]}`;b.onclick=()=>open(it);g.appendChild(b)});
 if(mode==="c"){const d=document.createElement("div");d.className="t bd";d.innerHTML="⭐<b>29</b>Chữ cái";g.appendChild(d)}}
-function open(it){cur=it;$("bl").textContent=it.l;$("be").textContent=it.emo;const n=+it.l;$("be").style.fontSize=mode==="c"?"":(n<=5?"40px":n<=10?"32px":"24px");$("bw").textContent=mode==="c"?it.word:it.say;$("b2").style.display="none";$("ov").classList.add("show");speak(mode==="c"?it.say+". "+it.word:it.say)}
+function open(it){cur=it;$("bl").textContent=it.l;$("be").textContent=it.emo;const n=+it.l;$("be").style.fontSize=mode==="c"?"":(n<=5?"min(18vmin,90px)":n<=10?"min(13vmin,66px)":"min(9.5vmin,48px)");$("bw").textContent=mode==="c"?it.word:it.say;$("b2").style.display="none";$("ov").classList.add("show");speak(mode==="c"?it.say+". "+it.word:it.say)}
 $("b1").onclick=()=>speak(mode==="c"?cur.say+". "+cur.word:cur.say);$("b2").onclick=()=>speak(cur.snd);$("bx").onclick=()=>{$("ov").classList.remove("show");try{speechSynthesis.cancel()}catch(e){}};
 $("nc").onclick=()=>setView("c");$("ns").onclick=()=>setView("s");$("ng").onclick=()=>setView("g");$("hb").onclick=()=>setView("h");[["hc","c"],["hn","s"],["hg","g"]].forEach(([i,v])=>$(i).onclick=()=>{$(i).classList.add("on");setTimeout(()=>{setView(v);$(i).classList.remove("on")},220)});{const c=$("bi").cloneNode(true);c.removeAttribute("id");c.classList.add("hero");$("bi2").replaceWith(c)}$("lg2").src=document.querySelector(".by img").src;
 $("gs").onclick=()=>{rate=rate<.9?1:.8;note("Giọng đọc: "+(rate<.9?"chậm":"bình thường"))};$("sb").onclick=()=>{mute=!mute;$("sb").textContent=mute?"🔇":"🔊"};
-let G={sc:0,t:30,p:0,tg:null,a:0,b:0};
+let G={sc:0,t:60,p:0,tg:null,a:0,b:0};
 const POOL=()=>[...LET,...NUM.slice(0,10)],kind=x=>/\d/.test(x.l)?"số ":"chữ ";
 function pick(){const p=POOL();G.tg=p[Math.floor(Math.random()*p.length)];$("ask").textContent="👆 Tìm "+kind(G.tg)+G.tg.l;speak("Bé tìm "+kind(G.tg)+G.tg.say)}
-function upd(){$("sc").textContent=G.sc;$("tm").textContent="0:"+String(G.t).padStart(2,"0")}
+function upd(){$("sc").textContent=G.sc;$("tm").textContent=Math.floor(G.t/60)+":"+String(G.t%60).padStart(2,"0")}
 function endGame(){clearInterval(G.a);clearInterval(G.b)}
-function startGame(){endGame();G.sc=0;G.t=30;G.p=0;$("sea").innerHTML="";$("sea").classList.remove("paused");$("end").style.display="none";$("pz").textContent="⏸";upd();pick();
+function startGame(){endGame();G.sc=0;G.t=60;G.p=0;$("sea").innerHTML="";$("sea").classList.remove("paused");$("end").style.display="none";$("pz").textContent="⏸";upd();pick();
 G.a=setInterval(()=>{if(G.p)return;G.t--;upd();if(G.t<=0)finish()},1000);G.b=setInterval(()=>{if(!G.p&&$("sea").children.length<5)spawn()},1500);spawn()}
 function finish(){endGame();$("sea").innerHTML="";$("ef").textContent=G.sc;$("end").style.display="flex";speak("Hết giờ rồi. Bé giỏi quá!")}
 function spawn(){const p=POOL(),it=Math.random()<.45?G.tg:p[Math.floor(Math.random()*p.length)],c=CL[Math.floor(Math.random()*7)],b=document.createElement("button");b.className="bl";

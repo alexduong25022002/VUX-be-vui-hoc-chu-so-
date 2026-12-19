@@ -1,0 +1,52 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Tao du an
+        run: |
+          mkdir -p app/www app/assets
+          cp index.html app/www/index.html
+          cp icon-only.png icon-foreground.png icon-background.png app/assets/
+          cp splash.png app/assets/splash.png
+          cp splash.png app/assets/splash-dark.png
+          cd app
+          cat > package.json <<'EOF2'
+          {"name":"vux","version":"1.0.0","private":true,
+           "dependencies":{"@capacitor/android":"^7.0.0","@capacitor/core":"^7.0.0","@capacitor-community/text-to-speech":"^6.0.0"},
+           "devDependencies":{"@capacitor/assets":"^3.0.5","@capacitor/cli":"^7.0.0"}}
+          EOF2
+          cat > capacitor.config.json <<'EOF2'
+          {"appId":"com.vuxfamily.bevuihocchuso","appName":"VUX Bé Vui Học Chữ Số","webDir":"www"}
+          EOF2
+      - name: Cai thu vien
+        working-directory: app
+        run: npm install --legacy-peer-deps
+      - name: Them Android
+        working-directory: app
+        run: |
+          npx cap add android
+          sed -i 's#</manifest>#<queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries></manifest>#' android/app/src/main/AndroidManifest.xml
+          npx capacitor-assets generate --android
+          npx cap sync android
+      - name: Build APK
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VUX-APK
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
